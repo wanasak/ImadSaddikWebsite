@@ -10,10 +10,12 @@ on:
 jobs:
     frontend-lint-format-check:
         name: Frontend Lint
+        needs: frontend-vulnerability-check
         uses: ./.github/workflows/frontend-lint-format-check.yml
 
     backend-lint-format-check:
         name: Backend Lint
+        needs: backend-vulnerability-check
         uses: ./.github/workflows/backend-lint-format-check.yml
 
     frontend-unit-tests:
@@ -28,12 +30,10 @@ jobs:
 
     frontend-vulnerability-check:
         name: Frontend Vulnerability Check
-        needs: frontend-unit-tests
         uses: ./.github/workflows/frontend-vulnerability-check.yml
 
     backend-vulnerability-check:
         name: Backend Vulnerability Check
-        needs: backend-unit-tests
         uses: ./.github/workflows/backend-vulnerability-check.yml
 
     pipeline-success:
