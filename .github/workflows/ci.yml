@@ -26,6 +26,16 @@ jobs:
         needs: backend-lint-format-check
         uses: ./.github/workflows/backend-unit-tests.yml
 
+    frontend-vulnerability-check:
+        name: Frontend Vulnerability Check
+        needs: frontend-unit-tests
+        uses: ./.github/workflows/frontend-vulnerability-check.yml
+
+    backend-vulnerability-check:
+        name: Backend Vulnerability Check
+        needs: backend-unit-tests
+        uses: ./.github/workflows/backend-vulnerability-check.yml
+
     pipeline-success:
         name: Pipeline Success
         needs:
@@ -34,6 +44,8 @@ jobs:
                 backend-lint-format-check,
                 frontend-unit-tests,
                 backend-unit-tests,
+                frontend-vulnerability-check,
+                backend-vulnerability-check
             ]
         runs-on: ubuntu-latest
         if: always()
