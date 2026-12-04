@@ -45,6 +45,11 @@ jobs:
         needs: backend-unit-tests
         uses: ./.github/workflows/backend-integration-tests.yml
 
+    dast-scan:
+        name: DAST Scan
+        needs: backend-integration-tests
+        uses: ./.github/workflows/dast-scan.yml
+
     pipeline-success:
         name: Pipeline Success
         needs:
